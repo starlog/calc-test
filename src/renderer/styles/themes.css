@@ -1,0 +1,226 @@
+/* ==========================================================================
+   테마 시스템 - CSS 변수 기반 다크/라이트/고대비 테마
+   ========================================================================== */
+
+/* 기본 전환 애니메이션 */
+*,
+*::before,
+*::after {
+  transition: background-color 0.3s ease,
+              color 0.3s ease,
+              border-color 0.3s ease,
+              box-shadow 0.3s ease;
+}
+
+/* ==========================================================================
+   라이트 테마 (기본값)
+   ========================================================================== */
+:root,
+[data-theme="light"] {
+  /* 배경 */
+  --bg-primary: #f5f5f5;
+  --bg-secondary: #ffffff;
+  --bg-display: #ffffff;
+
+  /* 텍스트 */
+  --text-primary: #1a1a1a;
+  --text-secondary: #666666;
+  --text-display: #1a1a1a;
+  --text-display-sub: #888888;
+
+  /* 버튼 - 숫자 */
+  --btn-number-bg: #ffffff;
+  --btn-number-text: #1a1a1a;
+  --btn-number-hover: #e8e8e8;
+  --btn-number-active: #d5d5d5;
+
+  /* 버튼 - 연산자 */
+  --btn-operator-bg: #ff9500;
+  --btn-operator-text: #ffffff;
+  --btn-operator-hover: #e08600;
+  --btn-operator-active: #cc7a00;
+
+  /* 버튼 - 기능 (AC, +/-, %) */
+  --btn-function-bg: #d4d4d2;
+  --btn-function-text: #1a1a1a;
+  --btn-function-hover: #c0c0be;
+  --btn-function-active: #acacaa;
+
+  /* 버튼 - 등호 */
+  --btn-equals-bg: #ff9500;
+  --btn-equals-text: #ffffff;
+  --btn-equals-hover: #e08600;
+  --btn-equals-active: #cc7a00;
+
+  /* 보더 */
+  --border-color: #e0e0e0;
+  --border-display: #e0e0e0;
+
+  /* 그림자 */
+  --shadow-btn: 0 1px 3px rgba(0, 0, 0, 0.1);
+  --shadow-display: 0 2px 4px rgba(0, 0, 0, 0.05);
+
+  /* 테마 토글 */
+  --toggle-bg: #e0e0e0;
+  --toggle-icon: #666666;
+  --toggle-hover: #d0d0d0;
+
+  /* 스크롤바 */
+  --scrollbar-track: #f0f0f0;
+  --scrollbar-thumb: #c0c0c0;
+}
+
+/* ==========================================================================
+   다크 테마
+   ========================================================================== */
+[data-theme="dark"] {
+  /* 배경 */
+  --bg-primary: #1e1e1e;
+  --bg-secondary: #2d2d2d;
+  --bg-display: #1a1a1a;
+
+  /* 텍스트 */
+  --text-primary: #ffffff;
+  --text-secondary: #a0a0a0;
+  --text-display: #ffffff;
+  --text-display-sub: #888888;
+
+  /* 버튼 - 숫자 */
+  --btn-number-bg: #333333;
+  --btn-number-text: #ffffff;
+  --btn-number-hover: #444444;
+  --btn-number-active: #555555;
+
+  /* 버튼 - 연산자 */
+  --btn-operator-bg: #ff9500;
+  --btn-operator-text: #ffffff;
+  --btn-operator-hover: #ffaa33;
+  --btn-operator-active: #cc7a00;
+
+  /* 버튼 - 기능 (AC, +/-, %) */
+  --btn-function-bg: #a5a5a5;
+  --btn-function-text: #1a1a1a;
+  --btn-function-hover: #b5b5b5;
+  --btn-function-active: #959595;
+
+  /* 버튼 - 등호 */
+  --btn-equals-bg: #ff9500;
+  --btn-equals-text: #ffffff;
+  --btn-equals-hover: #ffaa33;
+  --btn-equals-active: #cc7a00;
+
+  /* 보더 */
+  --border-color: #3a3a3a;
+  --border-display: #3a3a3a;
+
+  /* 그림자 */
+  --shadow-btn: 0 1px 3px rgba(0, 0, 0, 0.3);
+  --shadow-display: 0 2px 4px rgba(0, 0, 0, 0.2);
+
+  /* 테마 토글 */
+  --toggle-bg: #3a3a3a;
+  --toggle-icon: #e0e0e0;
+  --toggle-hover: #4a4a4a;
+
+  /* 스크롤바 */
+  --scrollbar-track: #2a2a2a;
+  --scrollbar-thumb: #555555;
+}
+
+/* ==========================================================================
+   고대비 모드 (WCAG AA 이상)
+   ========================================================================== */
+[data-theme="high-contrast"] {
+  /* 배경 */
+  --bg-primary: #000000;
+  --bg-secondary: #1a1a1a;
+  --bg-display: #000000;
+
+  /* 텍스트 - 명암비 최소 7:1 (WCAG AAA) */
+  --text-primary: #ffffff;
+  --text-secondary: #ffff00;
+  --text-display: #ffffff;
+  --text-display-sub: #00ff00;
+
+  /* 버튼 - 숫자 */
+  --btn-number-bg: #1a1a1a;
+  --btn-number-text: #ffffff;
+  --btn-number-hover: #333333;
+  --btn-number-active: #444444;
+
+  /* 버튼 - 연산자 */
+  --btn-operator-bg: #ff6600;
+  --btn-operator-text: #000000;
+  --btn-operator-hover: #ff8833;
+  --btn-operator-active: #cc5500;
+
+  /* 버튼 - 기능 (AC, +/-, %) */
+  --btn-function-bg: #ffff00;
+  --btn-function-text: #000000;
+  --btn-function-hover: #ffff66;
+  --btn-function-active: #cccc00;
+
+  /* 버튼 - 등호 */
+  --btn-equals-bg: #00ff00;
+  --btn-equals-text: #000000;
+  --btn-equals-hover: #66ff66;
+  --btn-equals-active: #00cc00;
+
+  /* 보더 - 명확한 구분을 위한 밝은 보더 */
+  --border-color: #ffffff;
+  --border-display: #ffff00;
+
+  /* 그림자 */
+  --shadow-btn: 0 0 0 2px #ffffff;
+  --shadow-display: 0 0 0 2px #ffff00;
+
+  /* 테마 토글 */
+  --toggle-bg: #333333;
+  --toggle-icon: #ffffff;
+  --toggle-hover: #444444;
+
+  /* 스크롤바 */
+  --scrollbar-track: #000000;
+  --scrollbar-thumb: #ffffff;
+}
+
+/* ==========================================================================
+   시스템 테마 자동 감지 (CSS fallback)
+   사용자가 수동 설정하지 않은 경우에만 적용
+   ========================================================================== */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --bg-primary: #1e1e1e;
+    --bg-secondary: #2d2d2d;
+    --bg-display: #1a1a1a;
+    --text-primary: #ffffff;
+    --text-secondary: #a0a0a0;
+    --text-display: #ffffff;
+    --text-display-sub: #888888;
+    --btn-number-bg: #333333;
+    --btn-number-text: #ffffff;
+    --btn-number-hover: #444444;
+    --btn-number-active: #555555;
+    --btn-operator-bg: #ff9500;
+    --btn-operator-text: #ffffff;
+    --btn-operator-hover: #ffaa33;
+    --btn-operator-active: #cc7a00;
+    --btn-function-bg: #a5a5a5;
+    --btn-function-text: #1a1a1a;
+    --btn-function-hover: #b5b5b5;
+    --btn-function-active: #959595;
+    --btn-equals-bg: #ff9500;
+    --btn-equals-text: #ffffff;
+    --btn-equals-hover: #ffaa33;
+    --btn-equals-active: #cc7a00;
+    --border-color: #3a3a3a;
+    --border-display: #3a3a3a;
+    --shadow-btn: 0 1px 3px rgba(0, 0, 0, 0.3);
+    --shadow-display: 0 2px 4px rgba(0, 0, 0, 0.2);
+    --toggle-bg: #3a3a3a;
+    --toggle-icon: #e0e0e0;
+    --toggle-hover: #4a4a4a;
+    --scrollbar-track: #2a2a2a;
+    --scrollbar-thumb: #555555;
+  }
+}

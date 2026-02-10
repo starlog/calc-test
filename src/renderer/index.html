@@ -3,26 +3,74 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'">
   <title>Node.js GUI Calculator</title>
+  <link rel="stylesheet" href="styles/themes.css">
   <style>
     body {
       margin: 0;
       display: flex;
+      flex-direction: column;
       justify-content: center;
       align-items: center;
       height: 100vh;
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      background-color: #1e1e1e;
-      color: #ffffff;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
     }
     h1 {
       font-size: 1.5rem;
       font-weight: 300;
     }
+
+    /* 테마 토글 버튼 */
+    .theme-toggle-container {
+      position: fixed;
+      top: 8px;
+      right: 8px;
+      z-index: 1000;
+    }
+    #theme-toggle {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      background-color: var(--toggle-bg);
+      color: var(--toggle-icon);
+      cursor: pointer;
+      font-size: 14px;
+      line-height: 1;
+      -webkit-app-region: no-drag;
+    }
+    #theme-toggle:hover {
+      background-color: var(--toggle-hover);
+    }
+    #theme-toggle:focus {
+      outline: 2px solid var(--btn-operator-bg);
+      outline-offset: 2px;
+    }
+    #theme-icon {
+      font-size: 16px;
+    }
+    #theme-label {
+      font-size: 11px;
+      font-weight: 500;
+    }
   </style>
 </head>
 <body>
+  <!-- 테마 전환 토글 -->
+  <div class="theme-toggle-container">
+    <button id="theme-toggle" type="button" aria-label="테마 전환" title="테마 전환 (라이트/다크/고대비/시스템)">
+      <span id="theme-icon">💻</span>
+      <span id="theme-label">시스템</span>
+    </button>
+  </div>
+
   <h1>Node.js GUI Calculator</h1>
+
+  <script src="scripts/theme-manager.js"></script>
 </body>
 </html>
