@@ -1,0 +1,104 @@
+# electron-builder 빌드 설정
+# 문서: https://www.electron.build/configuration
+
+appId: com.calculator.gui
+productName: GUI Calculator
+copyright: Copyright © 2024 GUI Calculator
+
+# 빌드 디렉토리 설정
+directories:
+  buildResources: resources
+  output: dist
+
+# 포함할 파일 패턴
+files:
+  - src/**/*
+  - package.json
+
+# 제외할 파일 패턴
+extraFiles: []
+
+# asar 아카이브 설정
+asar: true
+
+# 압축 설정 (normal: 속도와 크기의 균형)
+compression: normal
+
+# Windows 빌드 설정
+win:
+  icon: resources/icons/icon.ico
+  target:
+    - target: nsis
+      arch:
+        - x64
+        - arm64
+
+# NSIS 인스톨러 설정
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  installerIcon: resources/icons/icon.ico
+  uninstallerIcon: resources/icons/icon.ico
+  installerHeaderIcon: resources/icons/icon.ico
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: GUI Calculator
+
+# macOS 빌드 설정
+mac:
+  icon: resources/icons/icon.icns
+  category: public.app-category.utilities
+  target:
+    - target: dmg
+      arch:
+        - x64
+        - arm64
+    - target: zip
+      arch:
+        - x64
+        - arm64
+
+# DMG 설정
+dmg:
+  iconSize: 100
+  window:
+    width: 540
+    height: 380
+  contents:
+    - x: 140
+      y: 180
+    - x: 400
+      y: 180
+      type: link
+      path: /Applications
+
+# Linux 빌드 설정
+linux:
+  icon: resources/icons/icon.png
+  category: Utility
+  target:
+    - target: AppImage
+      arch:
+        - x64
+        - arm64
+    - target: deb
+      arch:
+        - x64
+        - arm64
+
+# AppImage 설정
+appImage:
+  artifactName: ${productName}-${version}-${arch}.AppImage
+
+# deb 패키지 설정
+deb:
+  depends:
+    - libgtk-3-0
+    - libnotify4
+    - libnss3
+    - libxss1
+    - libxtst6
+    - xdg-utils
+    - libatspi2.0-0
+    - libuuid1
+  artifactName: ${productName}-${version}-${arch}.deb

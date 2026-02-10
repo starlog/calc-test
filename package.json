@@ -5,24 +5,43 @@
   "main": "src/main/main.js",
   "scripts": {
     "start": "electron src/main/main.js",
-    "build": "electron-builder",
+    "build": "electron-builder --win --mac --linux",
+    "build:win": "electron-builder --win --x64 --arm64",
+    "build:mac": "electron-builder --mac --x64 --arm64",
+    "build:linux": "electron-builder --linux --x64 --arm64",
+    "build:win:x64": "electron-builder --win --x64",
+    "build:win:arm64": "electron-builder --win --arm64",
+    "build:mac:x64": "electron-builder --mac --x64",
+    "build:mac:arm64": "electron-builder --mac --arm64",
+    "build:linux:x64": "electron-builder --linux --x64",
+    "build:linux:arm64": "electron-builder --linux --arm64",
     "test": "jest --passWithNoTests"
   },
   "keywords": [
     "calculator",
     "electron",
     "gui",
-    "math"
+    "math",
+    "desktop",
+    "cross-platform"
   ],
-  "author": "",
+  "author": "Barunson",
   "license": "ISC",
+  "homepage": "https://github.com/barunson/nodejs-gui-calculator#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/barunson/nodejs-gui-calculator.git"
+  },
+  "bugs": {
+    "url": "https://github.com/barunson/nodejs-gui-calculator/issues"
+  },
   "dependencies": {
-    "electron": "^40.2.1",
-    "electron-builder": "^26.7.0",
     "mathjs": "^15.1.0"
   },
   "devDependencies": {
     "@playwright/test": "^1.58.2",
+    "electron": "^40.2.1",
+    "electron-builder": "^26.7.0",
     "jest": "^30.2.0"
   }
 }
