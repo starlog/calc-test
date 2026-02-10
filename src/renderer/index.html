@@ -3,26 +3,125 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'">
   <title>Node.js GUI Calculator</title>
-  <style>
-    body {
-      margin: 0;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      height: 100vh;
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      background-color: #1e1e1e;
-      color: #ffffff;
-    }
-    h1 {
-      font-size: 1.5rem;
-      font-weight: 300;
-    }
-  </style>
+  <link rel="stylesheet" href="styles/themes.css">
+  <link rel="stylesheet" href="styles/main.css">
+  <link rel="stylesheet" href="styles/scientific.css">
 </head>
 <body>
   <h1>Node.js GUI Calculator</h1>
+
+  <!-- 테마 전환 셀렉터 (TES-15 태스크 12: 크로스 테마 검증) -->
+  <div class="theme-selector" role="radiogroup" aria-label="테마 선택">
+    <button class="theme-btn active" data-theme="dark" role="radio" aria-checked="true">Dark</button>
+    <button class="theme-btn" data-theme="light" role="radio" aria-checked="false">Light</button>
+    <button class="theme-btn" data-theme="high-contrast" role="radio" aria-checked="false">High Contrast</button>
+  </div>
+
+  <!-- 모드 전환 탭 (TES-13 / TES-15 태스크 10) -->
+  <nav class="mode-tabs" role="tablist" aria-label="계산기 모드 전환">
+    <button class="mode-tab active" role="tab" aria-selected="true" aria-controls="basic-mode" data-mode="basic" id="tab-basic">기본</button>
+    <button class="mode-tab" role="tab" aria-selected="false" aria-controls="scientific-mode" data-mode="scientific" id="tab-scientific">공학</button>
+  </nav>
+
+  <!-- 기본 계산기 모드 섹션 (기본 표시) -->
+  <div id="basic-mode" class="mode-panel active" role="tabpanel" aria-labelledby="tab-basic">
+    <p style="text-align:center; color: #8e8e93; padding: 20px;">기본 계산기 (추후 구현)</p>
+  </div>
+
+  <!-- 공학용 계산기 모드 섹션 (TES-15) -->
+  <div id="scientific-mode" class="scientific-mode mode-panel" role="tabpanel" aria-labelledby="tab-scientific">
+    <div class="scientific-grid">
+
+      <!-- 삼각함수 버튼 그룹 (SCI-001 ~ SCI-006) -->
+      <div class="scientific-group" role="group" aria-label="삼각함수">
+        <button class="btn btn-trig" data-action="sin" title="사인">sin</button>
+        <button class="btn btn-trig" data-action="cos" title="코사인">cos</button>
+        <button class="btn btn-trig" data-action="tan" title="탄젠트">tan</button>
+        <button class="btn btn-trig" data-action="asin" title="아크사인">sin⁻¹</button>
+        <button class="btn btn-trig" data-action="acos" title="아크코사인">cos⁻¹</button>
+        <button class="btn btn-trig" data-action="atan" title="아크탄젠트">tan⁻¹</button>
+      </div>
+
+      <!-- 로그/지수 버튼 그룹 (SCI-007 ~ SCI-011) -->
+      <div class="scientific-group" role="group" aria-label="로그/지수">
+        <button class="btn btn-log" data-action="log" title="상용로그">log</button>
+        <button class="btn btn-log" data-action="ln" title="자연로그">ln</button>
+        <button class="btn btn-log" data-action="exp" title="자연상수 거듭제곱">eˣ</button>
+        <button class="btn btn-log" data-action="pow10" title="10의 거듭제곱">10ˣ</button>
+        <button class="btn btn-log" data-action="pow" title="임의의 거듭제곱">xʸ</button>
+        <span class="grid-spacer"></span>
+      </div>
+
+      <!-- 기타 공학 버튼 및 상수 그룹 (SCI-013 ~ SCI-016) -->
+      <div class="scientific-group" role="group" aria-label="기타/상수">
+        <button class="btn btn-const" data-action="factorial" title="팩토리얼">n!</button>
+        <button class="btn btn-const" data-action="abs" title="절대값">|x|</button>
+        <button class="btn btn-const" data-action="pi" title="원주율">π</button>
+        <button class="btn btn-const" data-action="euler" title="자연상수">e</button>
+        <span class="grid-spacer"></span>
+        <span class="grid-spacer"></span>
+      </div>
+
+      <!-- Deg/Rad 전환 토글 (SCI-017) -->
+      <div class="deg-rad-toggle" id="deg-rad-toggle" role="radiogroup" aria-label="각도 단위 전환">
+        <button class="toggle-option active" data-action="deg" role="radio" aria-checked="true" title="도(Degree) 모드">Deg</button>
+        <button class="toggle-option" data-action="rad" role="radio" aria-checked="false" title="라디안(Radian) 모드">Rad</button>
+      </div>
+
+      <!-- 공학/기본 버튼 영역 구분선 -->
+      <div class="grid-separator" role="separator" aria-hidden="true"></div>
+
+      <!-- 기본 계산기 버튼 (공학 모드에서도 유지) -->
+      <div class="basic-buttons-group" role="group" aria-label="기본 계산기">
+        <!-- Row 1: 기능 버튼 + 연산자 -->
+        <button class="btn btn-function" data-action="clear">AC</button>
+        <button class="btn btn-function" data-action="clear-entry">C</button>
+        <button class="btn btn-function" data-action="backspace">⌫</button>
+        <button class="btn btn-function" data-action="percent">%</button>
+        <button class="btn btn-function" data-action="negate">+/−</button>
+        <button class="btn btn-operator" data-action="divide">÷</button>
+
+        <!-- Row 2: 7, 8, 9, ×, (, ) -->
+        <button class="btn btn-number" data-action="7">7</button>
+        <button class="btn btn-number" data-action="8">8</button>
+        <button class="btn btn-number" data-action="9">9</button>
+        <button class="btn btn-operator" data-action="multiply">×</button>
+        <button class="btn btn-function" data-action="open-paren">(</button>
+        <button class="btn btn-function" data-action="close-paren">)</button>
+
+        <!-- Row 3: 4, 5, 6, − -->
+        <button class="btn btn-number" data-action="4">4</button>
+        <button class="btn btn-number" data-action="5">5</button>
+        <button class="btn btn-number" data-action="6">6</button>
+        <button class="btn btn-operator" data-action="subtract">−</button>
+        <span class="grid-spacer"></span>
+        <span class="grid-spacer"></span>
+
+        <!-- Row 4: 1, 2, 3, + -->
+        <button class="btn btn-number" data-action="1">1</button>
+        <button class="btn btn-number" data-action="2">2</button>
+        <button class="btn btn-number" data-action="3">3</button>
+        <button class="btn btn-operator" data-action="add">+</button>
+        <span class="grid-spacer"></span>
+        <span class="grid-spacer"></span>
+
+        <!-- Row 5: 0 (2열 확장), ., = (2열 확장) -->
+        <button class="btn btn-number btn-zero" data-action="0">0</button>
+        <button class="btn btn-number" data-action="decimal">.</button>
+        <button class="btn btn-equal btn-equals" data-action="equals">=</button>
+        <span class="grid-spacer"></span>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 모드 전환 컨트롤러 (TES-15 태스크 10) -->
+  <script src="scripts/app.js"></script>
+  <!-- 테마 전환 컨트롤러 (TES-15 태스크 12) -->
+  <script src="scripts/theme-switcher.js"></script>
+  <!-- Deg/Rad 토글 전환 (SCI-017) -->
+  <script src="scripts/deg-rad-toggle.js"></script>
 </body>
 </html>

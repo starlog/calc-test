@@ -1,0 +1,223 @@
+/* ==========================================================================
+   Theme CSS Variables
+   테마별 CSS 변수 정의
+   PRD TES-15 태스크 7: 다크/라이트/고대비 테마 대응
+   PRD UI-006: 색상 체계 준수
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Dark Theme (다크 테마) - 기본 테마
+   -------------------------------------------------------------------------- */
+
+[data-theme="dark"],
+:root {
+  /* 전체 배경/글자색 */
+  --body-bg: #1e1e1e;
+  --body-color: #ffffff;
+  --heading-color: #ffffff;
+
+  /* 숫자 버튼 */
+  --btn-number-bg: #3a3a3c;
+  --btn-number-color: #ffffff;
+  --btn-number-hover-bg: #4a4a4c;
+  --btn-number-active-bg: #2e2e30;
+
+  /* 연산자 버튼 */
+  --btn-operator-bg: #ff9f0a;
+  --btn-operator-color: #ffffff;
+  --btn-operator-hover-bg: #ffb340;
+  --btn-operator-active-bg: #e08c00;
+
+  /* 기능 버튼 (AC, C, ⌫, %, +/-) */
+  --btn-function-bg: #636366;
+  --btn-function-color: #ffffff;
+  --btn-function-hover-bg: #737376;
+  --btn-function-active-bg: #545457;
+
+  /* 삼각함수 버튼 그룹 */
+  --btn-trig-bg: #5e5ce6;
+  --btn-trig-color: #ffffff;
+  --btn-trig-hover-bg: #7472e8;
+  --btn-trig-active-bg: #4b49d6;
+
+  /* 로그/지수 버튼 그룹 */
+  --btn-log-bg: #30d158;
+  --btn-log-color: #ffffff;
+  --btn-log-hover-bg: #4fdb72;
+  --btn-log-active-bg: #28b44c;
+
+  /* 기타/상수 버튼 그룹 */
+  --btn-const-bg: #64d2ff;
+  --btn-const-color: #000000;
+  --btn-const-hover-bg: #82dbff;
+  --btn-const-active-bg: #4fc4f0;
+
+  /* Deg/Rad 토글 */
+  --toggle-bg: #2c2c2e;
+  --toggle-border: #48484a;
+  --toggle-color: #8e8e93;
+  --toggle-active-bg: #5e5ce6;
+  --toggle-active-color: #ffffff;
+  --toggle-hover-bg: #3a3a3c;
+
+  /* 그룹 배경/테두리 */
+  --group-trig-bg: rgba(94, 92, 230, 0.1);
+  --group-trig-border: rgba(94, 92, 230, 0.25);
+  --group-trig-label: rgba(94, 92, 230, 0.7);
+
+  --group-log-bg: rgba(48, 209, 88, 0.1);
+  --group-log-border: rgba(48, 209, 88, 0.25);
+  --group-log-label: rgba(48, 209, 88, 0.7);
+
+  --group-const-bg: rgba(100, 210, 255, 0.1);
+  --group-const-border: rgba(100, 210, 255, 0.25);
+  --group-const-label: rgba(100, 210, 255, 0.7);
+
+  /* 구분선 및 접근성 */
+  --separator-color: #48484a;
+  --focus-outline: #5e5ce6;
+}
+
+/* --------------------------------------------------------------------------
+   2. Light Theme (라이트 테마)
+   -------------------------------------------------------------------------- */
+
+[data-theme="light"] {
+  /* 전체 배경/글자색 */
+  --body-bg: #f2f2f7;
+  --body-color: #1c1c1e;
+  --heading-color: #1c1c1e;
+
+  /* 숫자 버튼 */
+  --btn-number-bg: #e0e0e2;
+  --btn-number-color: #1c1c1e;
+  --btn-number-hover-bg: #d0d0d2;
+  --btn-number-active-bg: #c8c8ca;
+
+  /* 연산자 버튼 */
+  --btn-operator-bg: #ff9500;
+  --btn-operator-color: #ffffff;
+  --btn-operator-hover-bg: #e68600;
+  --btn-operator-active-bg: #cc7700;
+
+  /* 기능 버튼 */
+  --btn-function-bg: #a5a5aa;
+  --btn-function-color: #1c1c1e;
+  --btn-function-hover-bg: #9a9a9f;
+  --btn-function-active-bg: #8e8e93;
+
+  /* 삼각함수 버튼 그룹 */
+  --btn-trig-bg: #5856d6;
+  --btn-trig-color: #ffffff;
+  --btn-trig-hover-bg: #4845c7;
+  --btn-trig-active-bg: #3a38b8;
+
+  /* 로그/지수 버튼 그룹 */
+  --btn-log-bg: #34c759;
+  --btn-log-color: #ffffff;
+  --btn-log-hover-bg: #2db84f;
+  --btn-log-active-bg: #26a944;
+
+  /* 기타/상수 버튼 그룹 */
+  --btn-const-bg: #32ade6;
+  --btn-const-color: #ffffff;
+  --btn-const-hover-bg: #2b9cd4;
+  --btn-const-active-bg: #248bc2;
+
+  /* Deg/Rad 토글 */
+  --toggle-bg: #e5e5ea;
+  --toggle-border: #c7c7cc;
+  --toggle-color: #8e8e93;
+  --toggle-active-bg: #5856d6;
+  --toggle-active-color: #ffffff;
+  --toggle-hover-bg: #d1d1d6;
+
+  /* 그룹 배경/테두리 */
+  --group-trig-bg: rgba(88, 86, 214, 0.08);
+  --group-trig-border: rgba(88, 86, 214, 0.2);
+  --group-trig-label: rgba(88, 86, 214, 0.6);
+
+  --group-log-bg: rgba(52, 199, 89, 0.08);
+  --group-log-border: rgba(52, 199, 89, 0.2);
+  --group-log-label: rgba(52, 199, 89, 0.6);
+
+  --group-const-bg: rgba(50, 173, 230, 0.08);
+  --group-const-border: rgba(50, 173, 230, 0.2);
+  --group-const-label: rgba(50, 173, 230, 0.6);
+
+  /* 구분선 및 접근성 */
+  --separator-color: #c7c7cc;
+  --focus-outline: #5856d6;
+}
+
+/* --------------------------------------------------------------------------
+   3. High Contrast Theme (고대비 테마)
+   -------------------------------------------------------------------------- */
+
+[data-theme="high-contrast"] {
+  /* 전체 배경/글자색 */
+  --body-bg: #000000;
+  --body-color: #ffffff;
+  --heading-color: #ffffff;
+
+  /* 숫자 버튼 */
+  --btn-number-bg: #000000;
+  --btn-number-color: #ffffff;
+  --btn-number-hover-bg: #1a1a1a;
+  --btn-number-active-bg: #333333;
+
+  /* 연산자 버튼 */
+  --btn-operator-bg: #ff6600;
+  --btn-operator-color: #000000;
+  --btn-operator-hover-bg: #ff8533;
+  --btn-operator-active-bg: #cc5200;
+
+  /* 기능 버튼 */
+  --btn-function-bg: #4a4a4a;
+  --btn-function-color: #ffffff;
+  --btn-function-hover-bg: #5a5a5a;
+  --btn-function-active-bg: #3a3a3a;
+
+  /* 삼각함수 버튼 그룹 */
+  --btn-trig-bg: #6a5acd;
+  --btn-trig-color: #ffffff;
+  --btn-trig-hover-bg: #7b6dd8;
+  --btn-trig-active-bg: #5a4abd;
+
+  /* 로그/지수 버튼 그룹 */
+  --btn-log-bg: #00cc44;
+  --btn-log-color: #000000;
+  --btn-log-hover-bg: #00e64d;
+  --btn-log-active-bg: #00b33c;
+
+  /* 기타/상수 버튼 그룹 */
+  --btn-const-bg: #00bfff;
+  --btn-const-color: #000000;
+  --btn-const-hover-bg: #33ccff;
+  --btn-const-active-bg: #009dd9;
+
+  /* Deg/Rad 토글 */
+  --toggle-bg: #1a1a1a;
+  --toggle-border: #ffffff;
+  --toggle-color: #cccccc;
+  --toggle-active-bg: #6a5acd;
+  --toggle-active-color: #ffffff;
+  --toggle-hover-bg: #333333;
+
+  /* 그룹 배경/테두리 */
+  --group-trig-bg: rgba(106, 90, 205, 0.15);
+  --group-trig-border: rgba(106, 90, 205, 0.5);
+  --group-trig-label: rgba(106, 90, 205, 0.9);
+
+  --group-log-bg: rgba(0, 204, 68, 0.15);
+  --group-log-border: rgba(0, 204, 68, 0.5);
+  --group-log-label: rgba(0, 204, 68, 0.9);
+
+  --group-const-bg: rgba(0, 191, 255, 0.15);
+  --group-const-border: rgba(0, 191, 255, 0.5);
+  --group-const-label: rgba(0, 191, 255, 0.9);
+
+  /* 구분선 및 접근성 */
+  --separator-color: #ffffff;
+  --focus-outline: #ffff00;
+}
