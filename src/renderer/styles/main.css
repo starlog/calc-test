@@ -1,0 +1,155 @@
+/* 기본 리셋 및 레이아웃 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: #1e1e1e;
+  color: #ffffff;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* 계산기 컨테이너 */
+.calculator {
+  width: 100%;
+  max-width: 400px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #1e1e1e;
+}
+
+/* ===========================
+   디스플레이 영역 (TES-5)
+   =========================== */
+.display {
+  padding: 20px 24px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 140px;
+  flex-shrink: 0;
+  overflow: hidden;
+  position: relative;
+}
+
+/* 수식 표시줄 (상단) */
+.expression-display {
+  width: 100%;
+  text-align: right;
+  min-height: 28px;
+  margin-bottom: 8px;
+  overflow: hidden;
+}
+
+.expression-text {
+  font-size: 18px;
+  color: #a0a0a0;
+  line-height: 1.4;
+  word-break: break-all;
+  display: inline-block;
+  max-width: 100%;
+  text-align: right;
+  transition: font-size 0.15s ease;
+}
+
+/* 결과 표시줄 (하단) */
+.result-display {
+  width: 100%;
+  text-align: right;
+  min-height: 52px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  overflow: hidden;
+}
+
+.result-text {
+  font-size: 48px;
+  font-weight: 300;
+  color: #ffffff;
+  line-height: 1.1;
+  word-break: break-all;
+  display: inline-block;
+  max-width: 100%;
+  text-align: right;
+  transition: font-size 0.15s ease;
+  transform-origin: right bottom;
+}
+
+/* 텍스트 크기 자동 조절 클래스들 */
+.result-text.size-large {
+  font-size: 48px;
+}
+
+.result-text.size-medium {
+  font-size: 36px;
+}
+
+.result-text.size-small {
+  font-size: 28px;
+}
+
+.result-text.size-xsmall {
+  font-size: 22px;
+}
+
+.expression-text.size-large {
+  font-size: 18px;
+}
+
+.expression-text.size-medium {
+  font-size: 15px;
+}
+
+.expression-text.size-small {
+  font-size: 13px;
+}
+
+/* 에러 표시 */
+.error-display {
+  position: absolute;
+  bottom: 16px;
+  left: 24px;
+  right: 24px;
+  text-align: right;
+}
+
+.error-display[hidden] {
+  display: none;
+}
+
+.error-text {
+  font-size: 16px;
+  color: #ff6b6b;
+  font-weight: 400;
+}
+
+/* 결과 표시 시 수식줄의 완료 스타일 */
+.expression-text.completed {
+  color: #888888;
+}
+
+/* 에러 상태에서 결과 텍스트 */
+.result-text.error {
+  color: #ff6b6b;
+  font-size: 24px;
+}
+
+/* ===========================
+   버튼 영역 (TES-4에서 구현 예정)
+   =========================== */
+.buttons {
+  flex: 1;
+  display: grid;
+  padding: 0 8px 8px;
+  gap: 8px;
+}
