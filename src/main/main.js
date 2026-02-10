@@ -5,6 +5,8 @@ function createWindow() {
   const mainWindow = new BrowserWindow({
     width: 400,
     height: 600,
+    minWidth: 320,
+    minHeight: 480,
     webPreferences: {
       contextIsolation: true,
       nodeIntegration: false,

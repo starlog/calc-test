@@ -5,24 +5,63 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'">
   <title>Node.js GUI Calculator</title>
-  <style>
-    body {
-      margin: 0;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      height: 100vh;
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      background-color: #1e1e1e;
-      color: #ffffff;
-    }
-    h1 {
-      font-size: 1.5rem;
-      font-weight: 300;
-    }
-  </style>
+  <link rel="stylesheet" href="styles/main.css">
 </head>
 <body>
-  <h1>Node.js GUI Calculator</h1>
+  <div class="calculator">
+    <!-- 디스플레이 영역 -->
+    <div class="display">
+      <div class="display-expression" id="display-expression"></div>
+      <div class="display-result" id="display-result">0</div>
+    </div>
+
+    <!-- 메모리 버튼 영역 (비활성 상태) -->
+    <div class="memory-buttons">
+      <button class="btn btn-memory" data-action="memory-clear" disabled>MC</button>
+      <button class="btn btn-memory" data-action="memory-recall" disabled>MR</button>
+      <button class="btn btn-memory" data-action="memory-add" disabled>M+</button>
+      <button class="btn btn-memory" data-action="memory-subtract" disabled>M-</button>
+      <button class="btn btn-memory" data-action="memory-store" disabled>MS</button>
+    </div>
+
+    <!-- 기능/연산 버튼 그리드 -->
+    <div class="buttons-grid">
+      <!-- Row 1: 기능 버튼 + 나누기 -->
+      <button class="btn btn-function" data-action="percent">%</button>
+      <button class="btn btn-function" data-action="clear-entry">CE</button>
+      <button class="btn btn-function" data-action="all-clear">C</button>
+      <button class="btn btn-function" data-action="backspace">⌫</button>
+
+      <!-- Row 2 -->
+      <button class="btn btn-function" data-action="reciprocal">1/x</button>
+      <button class="btn btn-function" data-action="square">x²</button>
+      <button class="btn btn-function" data-action="sqrt">√x</button>
+      <button class="btn btn-operator" data-action="operator" data-value="÷">÷</button>
+
+      <!-- Row 3 -->
+      <button class="btn btn-number" data-action="number" data-value="7">7</button>
+      <button class="btn btn-number" data-action="number" data-value="8">8</button>
+      <button class="btn btn-number" data-action="number" data-value="9">9</button>
+      <button class="btn btn-operator" data-action="operator" data-value="×">×</button>
+
+      <!-- Row 4 -->
+      <button class="btn btn-number" data-action="number" data-value="4">4</button>
+      <button class="btn btn-number" data-action="number" data-value="5">5</button>
+      <button class="btn btn-number" data-action="number" data-value="6">6</button>
+      <button class="btn btn-operator" data-action="operator" data-value="−">−</button>
+
+      <!-- Row 5 -->
+      <button class="btn btn-number" data-action="number" data-value="1">1</button>
+      <button class="btn btn-number" data-action="number" data-value="2">2</button>
+      <button class="btn btn-number" data-action="number" data-value="3">3</button>
+      <button class="btn btn-operator" data-action="operator" data-value="+">+</button>
+
+      <!-- Row 6 -->
+      <button class="btn btn-number" data-action="negate">+/−</button>
+      <button class="btn btn-number" data-action="number" data-value="0">0</button>
+      <button class="btn btn-number" data-action="decimal">.</button>
+      <button class="btn btn-equals" data-action="equals">=</button>
+    </div>
+  </div>
 </body>
 </html>
