@@ -5,24 +5,87 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'">
   <title>Node.js GUI Calculator</title>
-  <style>
-    body {
-      margin: 0;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      height: 100vh;
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      background-color: #1e1e1e;
-      color: #ffffff;
-    }
-    h1 {
-      font-size: 1.5rem;
-      font-weight: 300;
-    }
-  </style>
+  <link rel="stylesheet" href="styles/main.css">
 </head>
 <body>
-  <h1>Node.js GUI Calculator</h1>
+  <div id="calculator" class="calculator">
+
+    <!-- 모드 전환 탭 바 (TES-13) -->
+    <nav id="mode-tabs" class="mode-tabs" role="tablist" aria-label="계산기 모드 선택">
+      <button class="mode-tab active" data-mode="standard" role="tab" aria-selected="true" aria-controls="mode-standard" id="tab-standard">
+        기본
+      </button>
+      <button class="mode-tab" data-mode="scientific" role="tab" aria-selected="false" aria-controls="mode-scientific" id="tab-scientific">
+        공학
+      </button>
+      <button class="mode-tab" data-mode="programmer" role="tab" aria-selected="false" aria-controls="mode-programmer" id="tab-programmer">
+        프로그래머
+      </button>
+      <button class="mode-tab" data-mode="converter" role="tab" aria-selected="false" aria-controls="mode-converter" id="tab-converter">
+        변환
+      </button>
+      <div class="tab-indicator" id="tab-indicator"></div>
+    </nav>
+
+    <!-- 디스플레이 영역 -->
+    <div id="display" class="display">
+      <div id="expression-display" class="expression-display" aria-label="수식 표시줄">
+        <span id="expression-text" class="expression-text"></span>
+      </div>
+      <div id="result-display" class="result-display" aria-label="결과 표시줄">
+        <span id="result-text" class="result-text">0</span>
+      </div>
+      <div id="error-display" class="error-display" aria-live="assertive" hidden>
+        <span id="error-text" class="error-text"></span>
+      </div>
+    </div>
+
+    <!-- 모드별 컨테이너 (TES-13) -->
+    <div class="mode-panels">
+      <!-- 기본 계산기 모드 -->
+      <section id="mode-standard" class="mode-panel active" role="tabpanel" aria-labelledby="tab-standard">
+        <div id="buttons-standard" class="buttons">
+          <!-- TES-6~9에서 버튼 구현 예정 -->
+        </div>
+      </section>
+
+      <!-- 공학용 계산기 모드 -->
+      <section id="mode-scientific" class="mode-panel" role="tabpanel" aria-labelledby="tab-scientific" hidden>
+        <div id="buttons-scientific" class="buttons">
+          <!-- TES-15~18에서 구현 예정 -->
+          <div class="mode-placeholder">
+            <p>공학용 계산기</p>
+            <span>준비 중</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 프로그래머 계산기 모드 -->
+      <section id="mode-programmer" class="mode-panel" role="tabpanel" aria-labelledby="tab-programmer" hidden>
+        <div id="buttons-programmer" class="buttons">
+          <!-- TES-24~27에서 구현 예정 -->
+          <div class="mode-placeholder">
+            <p>프로그래머 계산기</p>
+            <span>준비 중</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 단위 변환기 모드 -->
+      <section id="mode-converter" class="mode-panel" role="tabpanel" aria-labelledby="tab-converter" hidden>
+        <div id="buttons-converter" class="buttons">
+          <!-- TES-28~29에서 구현 예정 -->
+          <div class="mode-placeholder">
+            <p>단위 변환기</p>
+            <span>준비 중</span>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script src="../utils/formatter.js"></script>
+  <script src="scripts/display.js"></script>
+  <script src="scripts/app.js"></script>
 </body>
 </html>
