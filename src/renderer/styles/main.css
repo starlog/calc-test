@@ -1,0 +1,184 @@
+/* 기본 계산기 스타일 (TES-4/TES-6) */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: #1e1e1e;
+  color: #ffffff;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  user-select: none;
+}
+
+/* 계산기 컨테이너 */
+.calculator {
+  width: 100%;
+  max-width: 400px;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #1e1e1e;
+}
+
+/* 디스플레이 영역 */
+.display {
+  flex: 0 0 auto;
+  padding: 20px 24px 16px;
+  text-align: right;
+  min-height: 120px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.display .expression {
+  font-size: 1rem;
+  color: #888;
+  min-height: 1.5rem;
+  word-break: break-all;
+  margin-bottom: 8px;
+}
+
+.display .result {
+  font-size: 2.5rem;
+  font-weight: 300;
+  font-family: 'SF Mono', 'Consolas', 'Monaco', monospace;
+  word-break: break-all;
+  line-height: 1.2;
+  transition: font-size 0.15s ease;
+}
+
+.display .result.error {
+  color: #ff6b6b;
+  font-size: 1.5rem;
+}
+
+/* 버튼 그리드 */
+.buttons {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  padding: 1px;
+  background-color: #2a2a2a;
+}
+
+/* 공통 버튼 스타일 */
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  font-family: inherit;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.1s ease;
+  background-color: #333;
+  color: #fff;
+  padding: 0;
+  min-height: 60px;
+}
+
+.btn:hover {
+  background-color: #444;
+}
+
+.btn:active,
+.btn.active {
+  background-color: #555;
+}
+
+/* 숫자 버튼 */
+.btn-number {
+  background-color: #333;
+}
+
+.btn-number:hover {
+  background-color: #3d3d3d;
+}
+
+.btn-number:active {
+  background-color: #4a4a4a;
+}
+
+/* 0 버튼 (2칸 차지) */
+.btn-zero {
+  grid-column: span 2;
+}
+
+/* 연산자 버튼 */
+.btn-operator {
+  background-color: #ff9500;
+  color: #fff;
+  font-size: 1.5rem;
+}
+
+.btn-operator:hover {
+  background-color: #ffaa33;
+}
+
+.btn-operator:active {
+  background-color: #cc7700;
+}
+
+/* 기능 버튼 (AC, C, ⌫, +/-, %) */
+.btn-function {
+  background-color: #505050;
+  color: #fff;
+}
+
+.btn-function:hover {
+  background-color: #5a5a5a;
+}
+
+.btn-function:active {
+  background-color: #666;
+}
+
+/* 등호 버튼 */
+.btn-equals {
+  background-color: #ff9500;
+  color: #fff;
+  font-size: 1.5rem;
+}
+
+.btn-equals:hover {
+  background-color: #ffaa33;
+}
+
+.btn-equals:active {
+  background-color: #cc7700;
+}
+
+/* 키보드 피드백 */
+.btn.key-active {
+  background-color: #555 !important;
+  transform: scale(0.95);
+  transition: transform 0.05s ease, background-color 0.05s ease;
+}
+
+/* 반응형 - 최소 크기 */
+@media (max-width: 320px) {
+  .btn {
+    font-size: 1rem;
+    min-height: 50px;
+  }
+
+  .display .result {
+    font-size: 2rem;
+  }
+}
+
+@media (min-height: 700px) {
+  .btn {
+    min-height: 70px;
+  }
+}
